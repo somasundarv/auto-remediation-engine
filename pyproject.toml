@@ -1,0 +1,25 @@
+[project]
+name = "auto-remediation-engine"
+version = "0.1.0"
+description = "Match alerts against remediation rules and execute (or simulate) the configured fix, with cooldown and human-approval gating, plus a full audit log."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "rich>=13.0",
+]
+
+[project.scripts]
+auto-remediation-engine = "auto_remediation_engine.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

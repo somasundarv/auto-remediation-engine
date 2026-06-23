@@ -1,0 +1,35 @@
+alerts:
+  - id: AL-1
+    timestamp: "2026-03-04T09:10:00Z"
+    service: checkout-service
+    alert_name: CheckoutHighErrorRate
+    severity: critical
+    summary: "Checkout 5xx rate above 5%"
+
+  - id: AL-2
+    timestamp: "2026-03-04T09:18:00Z"
+    service: checkout-service
+    alert_name: CheckoutHighErrorRate
+    severity: critical
+    summary: "Checkout 5xx rate still elevated"
+
+  - id: AL-3
+    timestamp: "2026-03-04T10:00:00Z"
+    service: recommendation-engine
+    alert_name: RecommendationLatencyHigh
+    severity: warning
+    summary: "Recommendation p99 latency above 2s"
+
+  - id: AL-4
+    timestamp: "2026-03-04T10:05:00Z"
+    service: billing-database
+    alert_name: BillingDatabaseUnresponsive
+    severity: critical
+    summary: "Billing database health check failing"
+
+  - id: AL-5
+    timestamp: "2026-03-04T10:10:00Z"
+    service: user-profile-service
+    alert_name: ProfileServiceSlowQueries
+    severity: warning
+    summary: "Slow query warnings on user-profile-service"

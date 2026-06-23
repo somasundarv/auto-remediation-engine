@@ -1,0 +1,39 @@
+rules:
+  - name: restart-checkout-on-high-errors
+    service: checkout-service
+    alert_pattern: "HighErrorRate"
+    min_severity: critical
+    action:
+      type: restart_pod
+      params:
+        deployment: checkout-api
+    cooldown_minutes: 15
+
+  - name: scale-up-recommendation-on-latency
+    service: recommendation-engine
+    alert_pattern: "LatencyHigh"
+    min_severity: warning
+    action:
+      type: scale_up
+      params:
+        replicas_delta: 2
+    cooldown_minutes: 30
+
+  - name: clear-cache-on-stale-data
+    service: "*"
+    alert_pattern: "StaleCache"
+    min_severity: warning
+    action:
+      type: clear_cache
+      params: {}
+    cooldown_minutes: 10
+
+  - name: restart-database-requires-approval
+    service: billing-database
+    alert_pattern: "Unresponsive"
+    min_severity: critical
+    action:
+      type: restart_pod
+      params:
+        deployment: billing-database
+    requires_approval: true
