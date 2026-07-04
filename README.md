@@ -1,5 +1,7 @@
 # auto-remediation-engine
 
+![CI](https://github.com/somasundarv/auto-remediation-engine/actions/workflows/ci.yml/badge.svg)
+
 Matches incoming alerts against a set of remediation rules and executes (or
 simulates) the configured fix — restart a pod, scale up, clear a cache —
 instead of just paging a human for the same known-pattern incident every
